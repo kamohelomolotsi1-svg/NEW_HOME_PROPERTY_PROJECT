@@ -1,0 +1,138 @@
+SELECT
+  *
+FROM
+  "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+LIMIT
+  1000;
+
+  -- 1. Display all properties in the database
+
+  SELECT * FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+
+  --2. Show only the CITY, PROVINCE, and PROPERTY_PRICE columns.
+  
+  SELECT CITY, PROVINCE, PROPERTY_PRICE
+  FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+
+  --3. List all distinct provinces in the table.
+
+  SELECT DISTINCT PROVINCE
+  FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+
+  --4. Find all properties located in Gauteng.
+
+SELECT * FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+WHERE PROVINCE = 'Gauteng';
+
+--SELECT * FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+--WHERE PROVINCE ILIKE 'GAUTENG';
+
+--SELECT * FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+--WHERE PROVINCE ILIKE 'GAUTENG';
+
+--SELECT * FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+--WHERE UPPER(PROVINCE) = 'GAUTENG';
+
+--SELECT * FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+--WHERE TRIM(UPPER(PROVINCE)) = 'GAUTENG';
+
+--5. Show properties priced under R1,500,000.
+
+SELECT * FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+WHERE PROPERTY_PRICE < 1500000;
+
+--6. List properties with more than 3 bedrooms.
+
+SELECT * FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+WHERE BEDROOMS > 3;
+
+--7. Find properties with parking for at least 2 cars.
+
+SELECT * FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+WHERE PARKING >= 2;
+
+--8. Show properties where the monthly repayment is greater than R25,000.
+
+SELECT * FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+WHERE MONTHLY_REPAYMENT > 25000;
+
+--9. Show all properties ordered by property price from highest to lowest.
+
+SELECT * 
+FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+ORDER BY PROPERTY_PRICE DESC;
+
+--10. List properties ordered by floor size from smallest to largest.
+
+SELECT * 
+FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+ORDER BY FLOOR_SIZE ASC;
+
+--11. Show Gauteng properties ordered by monthly repayment.
+
+SELECT * 
+FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+WHERE PROVINCE = 'Gauteng'
+ORDER BY MONTHLY_REPAYMENT DESC;
+
+--12. Find Western Cape properties priced below R3,000,000.
+
+SELECT * 
+FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+WHERE PROVINCE = 'Western Cape' and PROPERTY_PRICE < 3000000;
+
+--13. Show KwaZulu-Natal properties with 3 or more bedrooms.
+
+SELECT * 
+FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+WHERE PROVINCE = 'KwaZulu-Natal' and BEDROOMS >= 3;
+
+--14. Find properties in Limpopo or Free State ordered by property price.
+
+SELECT * 
+FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+WHERE PROVINCE = 'Limpopo' or PROVINCE = 'Free State'
+ORDER BY PROPERTY_PRICE DESC;
+
+--15. Show the 10 most expensive properties.
+
+SELECT TOP 10 *
+FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+ORDER BY PROPERTY_PRICE DESC;
+
+--16. Show the 5 cheapest properties.
+
+SELECT TOP 5 *
+FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+ORDER BY PROPERTY_PRICE ASC;
+
+--17. Show the top 10 properties with the largest floor size.
+
+SELECT TOP 10 *
+FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+ORDER BY FLOOR_SIZE DESC;
+
+--18. Which province appears to have the highest priced properties?
+
+SELECT TOP 1 PROVINCE, PROPERTY_PRICE
+FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+GROUP BY PROVINCE , PROPERTY_PRICE
+ORDER BY PROPERTY_PRICE DESC;
+
+--19. Which cities appear to have the most affordable housing?
+
+SELECT CITY, PROPERTY_PRICE
+FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+GROUP BY CITY, PROPERTY_PRICE
+ORDER BY PROPERTY_PRICE ASC;
+
+--20. What minimum income is typically required for properties priced above R4,000,000?
+
+SELECT TOP 1 MIN_GROSS_MONTHLY_INCOME FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+WHERE PROPERTY_PRICE > 4000000
+ORDER BY MIN_GROSS_MONTHLY_INCOME ASC;
+
+--SELECT MIN (MIN_GROSS_MONTHLY_INCOME) FROM "PROPERTY_24"."PUBLIC"."NEW_HOME_PROPERTY"
+--WHERE PROPERTY_PRICE > 4000000
+
+
